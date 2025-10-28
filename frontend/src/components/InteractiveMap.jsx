@@ -65,18 +65,14 @@ const InteractiveMap = () => {
           >
             {mapRegions.map((region) => (
               <g key={region.id}>
-                {/* Interactive polygon */}
+                {/* Interactive polygon - invisible, only for click/hover detection */}
                 {region.isRect ? (
                   <rect
                     x={region.coords.split(',')[0]}
                     y={region.coords.split(',')[1]}
                     width={region.coords.split(',')[2] - region.coords.split(',')[0]}
                     height={region.coords.split(',')[3] - region.coords.split(',')[1]}
-                    className={`cursor-pointer pointer-events-auto transition-all duration-300 ${
-                      hoveredRegion === region.id
-                        ? 'fill-[#d4af37]/30 stroke-[#d4af37] stroke-[3px] region-glow'
-                        : 'fill-transparent stroke-transparent hover:fill-[#d4af37]/20'
-                    }`}
+                    className="cursor-pointer pointer-events-auto transition-all duration-300 fill-transparent stroke-transparent hover:fill-transparent"
                     onClick={() => handleRegionClick(region.id)}
                     onMouseEnter={() => setHoveredRegion(region.id)}
                     onMouseLeave={() => setHoveredRegion(null)}
@@ -84,11 +80,7 @@ const InteractiveMap = () => {
                 ) : (
                   <polygon
                     points={region.coords}
-                    className={`cursor-pointer pointer-events-auto transition-all duration-300 ${
-                      hoveredRegion === region.id
-                        ? 'fill-[#d4af37]/30 stroke-[#d4af37] stroke-[3px] region-glow'
-                        : 'fill-transparent stroke-transparent hover:fill-[#d4af37]/20'
-                    }`}
+                    className="cursor-pointer pointer-events-auto transition-all duration-300 fill-transparent stroke-transparent hover:fill-transparent"
                     onClick={() => handleRegionClick(region.id)}
                     onMouseEnter={() => setHoveredRegion(region.id)}
                     onMouseLeave={() => setHoveredRegion(null)}
@@ -99,13 +91,14 @@ const InteractiveMap = () => {
                 <text
                   x={region.centerX}
                   y={region.centerY}
-                  className={`font-pirata text-2xl pointer-events-none select-none transition-all duration-300 ${
+                  className={`font-pirata pointer-events-none select-none transition-all duration-300 ${
                     hoveredRegion === region.id
-                      ? 'fill-[#d4af37] text-glow opacity-100'
-                      : 'fill-[#8b6f47] opacity-70'
+                      ? 'fill-[#d4af37] text-glow-bright opacity-100'
+                      : 'fill-[#5a4a3a] opacity-90'
                   }`}
                   textAnchor="middle"
                   dominantBaseline="middle"
+                  style={{ fontSize: '32px', fontWeight: 600 }}
                 >
                   {region.title}
                 </text>

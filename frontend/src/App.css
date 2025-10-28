@@ -20,25 +20,19 @@
   }
 }
 
-@keyframes goldenGlow {
+@keyframes goldenGlowBright {
   0%, 100% {
-    filter: drop-shadow(0 0 4px #d4af37);
+    filter: drop-shadow(0 0 6px #d4af37) drop-shadow(0 0 3px #f4e8d0);
   }
   50% {
-    filter: drop-shadow(0 0 12px #d4af37);
+    filter: drop-shadow(0 0 14px #d4af37) drop-shadow(0 0 8px #f4e8d0);
   }
 }
 
-/* Text glow effect */
-.text-glow {
-  filter: drop-shadow(0 0 8px #d4af37) drop-shadow(0 0 4px #f4e8d0);
-  animation: goldenGlow 2s ease-in-out infinite;
-}
-
-/* Region glow effect */
-.region-glow {
-  filter: drop-shadow(0 0 10px #d4af37);
-  animation: goldenGlow 2s ease-in-out infinite;
+/* Text glow effect - brighter on hover */
+.text-glow-bright {
+  filter: drop-shadow(0 0 10px #d4af37) drop-shadow(0 0 6px #f4e8d0);
+  animation: goldenGlowBright 2s ease-in-out infinite;
 }
 
 /* Scroll parchment style */
