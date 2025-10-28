@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { mapRegions } from '../data/mock';
 import ScrollModal from './ScrollModal';
 import AboutExplorer from './sections/AboutExplorer';
@@ -6,12 +6,40 @@ import Skills from './sections/Skills';
 import WorkExperience from './sections/WorkExperience';
 import Projects from './sections/Projects';
 import Legend from './sections/Legend';
+import { Volume2, VolumeX } from 'lucide-react';
 
 const MAP_IMAGE = 'https://customer-assets.emergentagent.com/job_1c62373a-1672-4414-bbb6-cec7932dc43d/artifacts/s443e30e_empty_render.png';
 
 const InteractiveMap = () => {
   const [activeRegion, setActiveRegion] = useState(null);
   const [hoveredRegion, setHoveredRegion] = useState(null);
+  const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+  const audioRef = useRef(null);
+
+  useEffect(() => {
+    // Initialize audio element
+    audioRef.current = new Audio('https://cdn.pixabay.com/download/audio/2022/03/10/audio_4a468e7eb8.mp3');
+    audioRef.current.loop = true;
+    audioRef.current.volume = 0.3;
+
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
+    };
+  }, []);
+
+  const toggleMusic = () => {
+    if (audioRef.current) {
+      if (isMusicPlaying) {
+        audioRef.current.pause();
+      } else {
+        audioRef.current.play().catch(err => console.log('Audio play failed:', err));
+      }
+      setIsMusicPlaying(!isMusicPlaying);
+    }
+  };
 
   const handleRegionClick = (regionId) => {
     setActiveRegion(regionId);
@@ -46,6 +74,20 @@ const InteractiveMap = () => {
 
   return (
     <div className="relative w-full h-screen overflow-hidden bg-[#2d2416]">
+      {/* Music toggle button */}
+      <button
+        onClick={toggleMusic}
+        className="fixed top-6 right-6 z-30 p-3 rounded-full bg-[#8b6f47] hover:bg-[#6d5635] transition-all duration-200 shadow-lg border-2 border-[#f4e8d0] hover:scale-110"
+        aria-label="Toggle Music"
+        title={isMusicPlaying ? 'Mute Music' : 'Play Music'}
+      >
+        {isMusicPlaying ? (
+          <Volume2 className="w-6 h-6 text-[#f4e8d0]" />
+        ) : (
+          <VolumeX className="w-6 h-6 text-[#f4e8d0]" />
+        )}
+      </button>
+
       {/* Map container */}
       <div className="relative w-full h-full flex items-center justify-center">
         <div className="relative max-w-full max-h-full">
@@ -87,14 +129,14 @@ const InteractiveMap = () => {
                   />
                 )}
 
-                {/* Region title */}
+                {/* Region title - brown wood color */}
                 <text
                   x={region.centerX}
                   y={region.centerY}
                   className={`font-pirata pointer-events-none select-none transition-all duration-300 ${
                     hoveredRegion === region.id
                       ? 'fill-[#d4af37] text-glow-bright opacity-100'
-                      : 'fill-[#5a4a3a] opacity-90'
+                      : 'fill-[#4a3520] opacity-95'
                   }`}
                   textAnchor="middle"
                   dominantBaseline="middle"
