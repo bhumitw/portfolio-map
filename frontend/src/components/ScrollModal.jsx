@@ -22,13 +22,14 @@ const ScrollModal = ({ isOpen, onClose, title, children }) => {
             {/* Aged texture overlay */}
             <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJhIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii43NSIgc3RpdGNoVGlsZXM9InN0aXRjaCIgdHlwZT0iZnJhY3RhbE5vaXNlIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjwvZmlsdGVyPjxwYXRoIGQ9Ik0wIDBoMzAwdjMwMEgweiIgZmlsdGVyPSJ1cmwoI2EpIiBvcGFjaXR5PSIuMDUiLz48L3N2Zz4=')] opacity-40 rounded-lg pointer-events-none" />
             
-            {/* Close button */}
+            {/* Close button - Enhanced visibility */}
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 z-10 p-2 rounded-full bg-[#8b6f47] hover:bg-[#6d5635] transition-colors shadow-lg"
+              className="absolute -top-3 -right-3 z-10 p-3 rounded-full bg-[#8b6f47] hover:bg-[#d4af37] transition-all duration-200 shadow-2xl border-4 border-[#f4e8d0] hover:scale-110"
               aria-label="Close"
+              title="Return to Map"
             >
-              <X className="w-5 h-5 text-[#f4e8d0]" />
+              <X className="w-6 h-6 text-[#f4e8d0] stroke-[3]" />
             </button>
 
             {/* Title */}
