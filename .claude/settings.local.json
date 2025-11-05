@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create:*)",
+      "Bash(mv:*)",
+      "Bash(npm install)",
+      "Bash(npm install:*)",
+      "Bash(npx tailwindcss init:*)",
+      "Bash(./node_modules/.bin/tailwindcss:*)",
+      "Bash(npm run dev:*)",
+      "Bash(npm run build:*)",
+      "Bash(tree:*)",
+      "Bash(dir:*)",
+      "Bash(test:*)",
+      "Bash(powershell -Command:*)",
+      "Bash(BROWSER=none npm start:*)",
+      "Bash(set BROWSER=none)",
+      "Bash(npx craco start)",
+      "Bash(chmod:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
